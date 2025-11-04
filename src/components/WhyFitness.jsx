@@ -1,0 +1,83 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Dumbbell, HeartPulse, Activity, Flame } from "lucide-react";
+
+const WhyFitness = () => {
+  const features = [
+    {
+      icon: <Dumbbell className="w-10 h-10 text-yellow-400" />,
+      title: "Build Strength",
+      desc: "Enhance endurance, power, and confidence through consistent workouts.",
+    },
+    {
+      icon: <HeartPulse className="w-10 h-10 text-orange-400" />,
+      title: "Improve Health",
+      desc: "Boost your cardiovascular fitness and achieve better overall wellbeing.",
+    },
+    {
+      icon: <Activity className="w-10 h-10 text-red-400" />,
+      title: "Stay Consistent",
+      desc: "Track your progress, follow reminders, and stay committed every day.",
+    },
+    {
+      icon: <Flame className="w-10 h-10 text-yellow-500" />,
+      title: "Burn Calories",
+      desc: "Track calories effectively while keeping workouts sustainable.",
+    },
+  ];
+
+  return (
+    <section
+      className="relative text-white py-24 bg-center bg-cover font-[Michroma]"
+      style={{
+        backgroundImage:
+          "url('/fitness-bg.jpg'), url('https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=1600&q=80')",
+      }}
+    >
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+
+      <div className="relative z-10 text-center max-w-5xl mx-auto px-6">
+        <motion.h2
+          initial={{ y: -30, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8 }}
+          className="text-3xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 text-transparent bg-clip-text"
+        >
+          Why Fitness Matters
+        </motion.h2>
+
+        <motion.p
+          initial={{ y: 30, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="text-gray-300 text-lg md:text-xl mb-16 leading-relaxed"
+        >
+          Fitness isn’t just about workouts — it’s about unlocking your best self.  
+          Get stronger, feel energized, and transform your lifestyle.
+        </motion.p>
+
+        {/* Feature Cards */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {features.map((item, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: index * 0.1 }}
+              className="bg-white/10 backdrop-blur-md border border-yellow-400/20 rounded-2xl p-6 hover:bg-white/20 transition-all"
+            >
+              <div className="flex flex-col items-center text-center space-y-4">
+                <div className="p-4 bg-yellow-400/10 rounded-full">{item.icon}</div>
+                <h3 className="text-xl font-semibold text-yellow-400">{item.title}</h3>
+                <p className="text-gray-300 text-sm leading-relaxed">{item.desc}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default WhyFitness;
