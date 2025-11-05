@@ -7,6 +7,9 @@ import WhyFitness from './components/WhyFitness'
 
 import MissionVision from './components/MissionVision'
 import AboutUsSection from './components/AboutSection'
+import TestimonialsSection from './components/TestinomialsSection'
+import Footer from './components/Footer'
+
 
 
 
@@ -20,6 +23,9 @@ function App() {
      
      <MissionVision/>
      <AboutUsSection/>
+    
+     <TestimonialsSection/>
+     <Footer/>
    
     
     </>
